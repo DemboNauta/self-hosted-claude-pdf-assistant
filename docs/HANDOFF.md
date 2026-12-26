@@ -1,6 +1,6 @@
 # Handoff: context for the next Claude Code session
 
-Last updated: 2026-12-26 (download the uploaded PDF, F-LIB-06, **not deployed yet**; last deploy `02ddca2` on 2026-10-24). See [`README.md`](README.md) for the reading order.
+Last updated: 2026-12-26 (download the uploaded PDF, F-LIB-06, **revision `df8e890` deployed on 2026-12-26**). See [`README.md`](README.md) for the reading order.
 
 ## Who and how
 
@@ -31,7 +31,7 @@ Last updated: 2026-12-26 (download the uploaded PDF, F-LIB-06, **not deployed ye
 
 Session of 2026-12-26 (owner's request): **download the uploaded PDF** (F-LIB-06): card
 menu and reader toolbar (original or annotated), `GET /api/documents/:id/file?download=1`.
-No migration. **Not deployed yet.**
+No migration. **Deployed on 2026-12-26 (`df8e890`).**
 
 Session of 2026-10-24 (owner's request): **files in the chat** (F-CHAT-11, see DECISIONS
 "Files in the chat"). PDF, Word (.docx) and text files go with a question (paperclip
