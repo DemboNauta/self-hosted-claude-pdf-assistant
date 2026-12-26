@@ -1,6 +1,6 @@
 # Handoff: context for the next Claude Code session
 
-Last updated: 2026-12-26 (download the uploaded PDF, F-LIB-06, **revision `df8e890` deployed on 2026-12-26**). See [`README.md`](README.md) for the reading order.
+Last updated: 2026-12-26 (sharp page text, F-VIS-01, **revision `f999227` deployed on 2026-12-26**). See [`README.md`](README.md) for the reading order.
 
 ## Who and how
 
@@ -34,7 +34,7 @@ sizes and the browser stretched the canvas to fit. Boxes and canvases are now wh
 pixels (`features/reader/pixels.ts`), and pages are drawn again when the pixel ratio
 changes (browser zoom, another monitor). e2e `sharpness.spec.ts` compares the screen with
 the canvas pixel by pixel. The owner's own PDF was not opened (it needs his login).
-**Not deployed yet.**
+**Deployed on 2026-12-26 (`f999227`).**
 
 Session of 2026-12-26 (owner's request): **download the uploaded PDF** (F-LIB-06): card
 menu and reader toolbar (original or annotated), `GET /api/documents/:id/file?download=1`.
