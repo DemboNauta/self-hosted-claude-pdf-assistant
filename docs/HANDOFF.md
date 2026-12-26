@@ -29,6 +29,13 @@ Last updated: 2026-12-26 (download the uploaded PDF, F-LIB-06, **revision `df8e8
 
 ## Where the work stopped
 
+Later on 2026-12-26 (owner report: page text a bit blurry): page boxes had fractional
+sizes and the browser stretched the canvas to fit. Boxes and canvases are now whole screen
+pixels (`features/reader/pixels.ts`), and pages are drawn again when the pixel ratio
+changes (browser zoom, another monitor). e2e `sharpness.spec.ts` compares the screen with
+the canvas pixel by pixel. The owner's own PDF was not opened (it needs his login).
+**Not deployed yet.**
+
 Session of 2026-12-26 (owner's request): **download the uploaded PDF** (F-LIB-06): card
 menu and reader toolbar (original or annotated), `GET /api/documents/:id/file?download=1`.
 No migration. **Deployed on 2026-12-26 (`df8e890`).**

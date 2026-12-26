@@ -27,13 +27,13 @@ server, not against real Claude yet.
 
 ## 3.3 Viewer
 
-| ID       | Status | Where / notes                                                                                   |
-| -------- | ------ | ----------------------------------------------------------------------------------------------- |
-| F-VIS-01 | ✅     | `PdfViewer.tsx` (virtualised ±2 pages), zoom (buttons, ctrl+wheel, pinch), thumbnails, outline. |
-| F-VIS-02 | ✅     | Search panel on FTS5, highlights on the page.                                                   |
-| F-VIS-03 | ✅     | Citation chips jump and flash the quote (`PdfPage.tsx` Highlights).                             |
-| F-VIS-04 | ✅     | Dark PDF canvas toggle in Settings (`lib/theme.ts`, CSS filter).                                |
-| F-VIS-05 | ✅     | Viewed pages → progress. Active reading time → `study_sessions`.                                |
+| ID       | Status | Where / notes                                                                                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-VIS-01 | ✅     | `PdfViewer.tsx` (virtualised ±2 pages, canvases in whole screen pixels so text is sharp), zoom (buttons, ctrl+wheel, pinch), thumbnails, outline. |
+| F-VIS-02 | ✅     | Search panel on FTS5, highlights on the page.                                                                                                     |
+| F-VIS-03 | ✅     | Citation chips jump and flash the quote (`PdfPage.tsx` Highlights).                                                                               |
+| F-VIS-04 | ✅     | Dark PDF canvas toggle in Settings (`lib/theme.ts`, CSS filter).                                                                                  |
+| F-VIS-05 | ✅     | Viewed pages → progress. Active reading time → `study_sessions`.                                                                                  |
 
 ## 3.4 Conversation with Claude
 

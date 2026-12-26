@@ -6,6 +6,7 @@ import { t } from '../../i18n';
 import { AnnotationUnderlay } from '../annotations/AnnotationLayer';
 import { libraryKey } from '../library/api';
 import { PdfPage, type PageLayers } from './PdfPage';
+import { snapToPixels, usePixelRatio } from './pixels';
 import { PointerLayer } from './PointerLayer';
 import { useReader } from './store';
 import { usePdf } from './usePdf';
@@ -35,6 +36,7 @@ export function SidePane() {
   const { pdf, error } = usePdf(side?.docId, !!side);
   const page = side ? Math.min(side.page, pdf?.numPages ?? side.page) : 1;
   const open = side !== null;
+  const dpr = usePixelRatio();
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -65,8 +67,8 @@ export function SidePane() {
   const title =
     documentTitle(qc.getQueryData<LibraryTree>(libraryKey), side.docId) ?? t.reader.side.title;
   const scale = size && width ? Math.max(0.2, (width - 32) / size.w) : 1;
-  const w = size ? size.w * scale : 0;
-  const h = size ? size.h * scale : 0;
+  const w = size ? snapToPixels(size.w * scale, dpr) : 0;
+  const h = size ? snapToPixels(size.h * scale, dpr) : 0;
   const { setSidePage, closeSide } = useReader.getState();
 
   return (

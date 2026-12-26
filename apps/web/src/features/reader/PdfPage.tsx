@@ -2,6 +2,7 @@ import { RenderingCancelledException, TextLayer } from 'pdfjs-dist';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { t } from '../../i18n';
 import { MAX_CANVAS_PIXELS, type PDFDocumentProxy } from './pdf';
+import { usePixelRatio } from './pixels';
 import { useReader } from './store';
 import { findQuoteRects, type NormRect } from './textMatch';
 import './textLayer.css';
@@ -32,6 +33,7 @@ export const PdfPage = memo(function PdfPage({
   pdf: PDFDocumentProxy;
   pageNumber: number;
   scale: number;
+  /** Size of the page box, in whole screen pixels (`snapToPixels`). */
   width: number;
   height: number;
   style: React.CSSProperties;
@@ -44,6 +46,7 @@ export const PdfPage = memo(function PdfPage({
   const textRef = useRef<HTMLDivElement>(null);
   const [textLayerEl, setTextLayerEl] = useState<HTMLDivElement | null>(null);
   const [rendered, setRendered] = useState(false);
+  const dpr = usePixelRatio();
 
   useEffect(() => {
     let cancelled = false;
@@ -54,19 +57,18 @@ export const PdfPage = memo(function PdfPage({
       const page = await pdf.getPage(pageNumber);
       if (cancelled) return;
       const viewport = page.getViewport({ scale });
-      const dpr = window.devicePixelRatio || 1;
-      const area = viewport.width * viewport.height;
-      const outputScale = Math.min(dpr, Math.sqrt(MAX_CANVAS_PIXELS / area));
+      const outputScale = Math.min(dpr, Math.sqrt(MAX_CANVAS_PIXELS / (width * height)));
 
       const canvas = document.createElement('canvas');
-      canvas.width = Math.floor(viewport.width * outputScale);
-      canvas.height = Math.floor(viewport.height * outputScale);
+      // One canvas pixel per screen pixel, so the text is not resampled.
+      canvas.width = Math.round(width * outputScale);
+      canvas.height = Math.round(height * outputScale);
       canvas.className = 'absolute inset-0 size-full';
       canvas.setAttribute('aria-hidden', 'true');
       renderTask = page.render({
         canvas,
         viewport,
-        transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : undefined,
+        transform: [canvas.width / viewport.width, 0, 0, canvas.height / viewport.height, 0, 0],
       });
       await renderTask.promise;
       if (cancelled) return;
@@ -96,7 +98,7 @@ export const PdfPage = memo(function PdfPage({
       renderTask?.cancel();
       textLayer?.cancel();
     };
-  }, [pdf, pageNumber, scale]);
+  }, [pdf, pageNumber, scale, width, height, dpr]);
 
   const layers: PageLayers = { pageEl, textLayer: textLayerEl };
 

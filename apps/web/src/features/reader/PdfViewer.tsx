@@ -11,6 +11,7 @@ import {
 import { t } from '../../i18n';
 import type { PDFDocumentProxy } from './pdf';
 import { PdfPage, type PageLayers } from './PdfPage';
+import { snapToPixels, usePixelRatio } from './pixels';
 import { MAX_SCALE, MIN_SCALE, useReader } from './store';
 
 const GAP = 16;
@@ -27,6 +28,7 @@ export interface ReadingPositionUpdate {
 
 interface Layout {
   tops: number[];
+  lefts: number[];
   widths: number[];
   heights: number[];
   total: number;
@@ -34,25 +36,35 @@ interface Layout {
   scale: number;
 }
 
-function computeLayout(sizes: PageSize[], scale: number, viewportWidth: number): Layout {
+/** Page boxes in whole screen pixels, so the canvases show unscaled (sharp text). */
+function computeLayout(
+  sizes: PageSize[],
+  scale: number,
+  viewportWidth: number,
+  dpr: number,
+): Layout {
   const tops: number[] = [];
   const widths: number[] = [];
   const heights: number[] = [];
   let y = PAD;
   let maxW = 0;
   for (const s of sizes) {
-    tops.push(y);
-    widths.push(s.width * scale);
-    heights.push(s.height * scale);
-    y += s.height * scale + GAP;
-    maxW = Math.max(maxW, s.width * scale);
+    const width = snapToPixels(s.width * scale, dpr);
+    const height = snapToPixels(s.height * scale, dpr);
+    tops.push(snapToPixels(y, dpr));
+    widths.push(width);
+    heights.push(height);
+    y = snapToPixels(y, dpr) + height + GAP;
+    maxW = Math.max(maxW, width);
   }
+  const innerWidth = Math.max(viewportWidth, maxW + 2 * PAD);
   return {
     tops,
+    lefts: widths.map((w) => snapToPixels((innerWidth - w) / 2, dpr)),
     widths,
     heights,
     total: y - GAP + PAD,
-    innerWidth: Math.max(viewportWidth, maxW + 2 * PAD),
+    innerWidth,
     scale,
   };
 }
@@ -120,11 +132,12 @@ export function PdfViewer({
   const zoomMode = useReader((s) => s.zoomMode);
   const scale = useReader((s) => s.scale);
   const nav = useReader((s) => s.nav);
+  const dpr = usePixelRatio();
   const { setScale, setCurrentPage, setZoom } = useReader.getState();
 
   const layout = useMemo(
-    () => computeLayout(pageSizes, scale, viewport.w),
-    [pageSizes, scale, viewport.w],
+    () => computeLayout(pageSizes, scale, viewport.w, dpr),
+    [pageSizes, scale, viewport.w, dpr],
   );
   const layoutRef = useRef(layout);
   /**
@@ -162,10 +175,9 @@ export function PdfViewer({
     if (!el || l.tops.length === 0 || Math.abs(nextScale - l.scale) < 1e-6) return;
     const y = el.scrollTop + vy;
     const i = pageAt(l, y);
-    const left = (l.innerWidth - l.widths[i]!) / 2;
     anchor.current = {
       page: i,
-      fx: (el.scrollLeft + vx - left) / l.widths[i]!,
+      fx: (el.scrollLeft + vx - l.lefts[i]!) / l.widths[i]!,
       fy: (y - l.tops[i]!) / l.heights[i]!,
       vx,
       vy,
@@ -215,9 +227,8 @@ export function PdfViewer({
     const a = anchor.current;
     if (!a || Math.abs(a.scale - layout.scale) > 1e-6) return;
     anchor.current = null;
-    const left = (layout.innerWidth - layout.widths[a.page]!) / 2;
     el.scrollTop = layout.tops[a.page]! + a.fy * layout.heights[a.page]! - a.vy;
-    el.scrollLeft = left + a.fx * layout.widths[a.page]! - a.vx;
+    el.scrollLeft = layout.lefts[a.page]! + a.fx * layout.widths[a.page]! - a.vx;
     setScrollTop(el.scrollTop);
   }, [layout, viewport.w, initialPage, initialScroll, pageSizes.length]);
 
@@ -362,7 +373,7 @@ export function PdfViewer({
             scale={scale}
             width={layout.widths[i]!}
             height={layout.heights[i]!}
-            style={{ top: layout.tops[i], left: (layout.innerWidth - layout.widths[i]!) / 2 }}
+            style={{ top: layout.tops[i], left: layout.lefts[i] }}
             underlay={underlay?.(i + 1)}
             overlay={
               overlay

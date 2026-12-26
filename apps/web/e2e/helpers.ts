@@ -89,5 +89,5 @@ export async function openPanel(page: Page, name: string) {
   const direct = page.getByRole('button', { name, exact: true });
   if (await direct.isVisible()) return direct.click();
   await page.getByRole('button', { name: 'Paneles' }).click();
-  await page.getByRole('menuitem', { name }).click();
+  await page.getByRole('menuitem', { name, exact: true }).click();
 }
