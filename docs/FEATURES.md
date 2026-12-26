@@ -6,13 +6,14 @@ server, not against real Claude yet.
 
 ## 3.1 Library
 
-| ID       | Status | Where / notes                                                                                  |
-| -------- | ------ | ---------------------------------------------------------------------------------------------- |
-| F-LIB-01 | ✅     | `features/library/SubjectTree.tsx`, dnd-kit (pointer, touch, keyboard). e2e `library.spec.ts`. |
-| F-LIB-02 | ✅     | Move via card menu or by dragging a card onto a topic.                                         |
-| F-LIB-03 | ✅     | `DocumentCard.tsx`: cover, pages, % read, last access.                                         |
-| F-LIB-04 | ✅     | Position saved while scrolling (`PUT /documents/:id/position`) and restored.                   |
-| F-LIB-05 | ✅     | 30-day trash, restore into a chosen topic, purge one or empty all (`TrashPage.tsx`).           |
+| ID       | Status | Where / notes                                                                                                                                                                                                    |
+| -------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-LIB-01 | ✅     | `features/library/SubjectTree.tsx`, dnd-kit (pointer, touch, keyboard). e2e `library.spec.ts`.                                                                                                                   |
+| F-LIB-02 | ✅     | Move via card menu or by dragging a card onto a topic.                                                                                                                                                           |
+| F-LIB-03 | ✅     | `DocumentCard.tsx`: cover, pages, % read, last access.                                                                                                                                                           |
+| F-LIB-04 | ✅     | Position saved while scrolling (`PUT /documents/:id/position`) and restored.                                                                                                                                     |
+| F-LIB-05 | ✅     | 30-day trash, restore into a chosen topic, purge one or empty all (`TrashPage.tsx`).                                                                                                                             |
+| F-LIB-06 | ✅     | Download the uploaded PDF from the card menu and the reader toolbar (there also with annotations, F-ANN-06). `lib/download.ts`, `GET /documents/:id/file?download=1`. e2e `library.spec.ts`, `download.spec.ts`. |
 
 ## 3.2 Ingestion
 

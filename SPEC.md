@@ -54,6 +54,7 @@ Cada funcionalidad tiene un ID para referenciarla en commits, issues y en el roa
 - **F-LIB-03** Vista de biblioteca con portada (miniatura de la primera página), título, nº de páginas, progreso de lectura (%) y fecha de último acceso.
 - **F-LIB-04** "Continuar donde lo dejé": abrir un PDF lo lleva a la última página y posición de scroll.
 - **F-LIB-05** Borrado con papelera (recuperable 30 días).
+- **F-LIB-06** Descargar el PDF subido, tal cual, desde la biblioteca y desde el lector (en el lector, también la copia con anotaciones de F-ANN-06).
 
 ### 3.2 Ingesta de PDFs
 

@@ -19,6 +19,11 @@ change them if he disagrees.
 
 ## Other owner decisions
 
+- **Download the uploaded PDF (2026-12-26, F-LIB-06).** The owner asked to be able to
+  download the PDFs he uploaded. Claude's choices: "Descargar PDF" in the card menu, and
+  a download button in the reader with the original or the annotated copy (on phones,
+  inside the "⋯" menu); the file is named after the document's title.
+
 - **Files in the chat (2026-10-24, F-CHAT-11).** The owner asked to pass PDFs, Word
   documents and similar to Claude without opening them in the reader ("que no las ponga
   en la palestra"), just for Claude to see. His choices: **PDF, Word (.docx) and text**

@@ -14,9 +14,11 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { notFound } from '../services/errors.js';
 import type { RequestServices } from '../services/scope.js';
+import { pdfAttachment } from './attachment.js';
 import { parse } from './validate.js';
 
 const idParams = z.object({ id: z.string().min(1).max(64) });
+const fileQuery = z.object({ download: z.literal('1').optional() });
 
 export async function registerLibraryRoutes(app: FastifyInstance, svc: RequestServices) {
   const id = (params: unknown) => parse(idParams, params).id;
@@ -82,15 +84,20 @@ export async function registerLibraryRoutes(app: FastifyInstance, svc: RequestSe
 
   app.get('/api/documents/:id/file', async (req, reply) => {
     const row = lib(req).getLive(id(req.params));
+    const { download } = parse(fileQuery, req.query);
     const stat = await fs.promises.stat(row.filePath).catch(() => null);
     if (!stat) throw notFound();
     // PDF.js fetches ranges on its own when the server advertises support; the full
     // stream is fine for a single user and keeps this route simple.
-    return reply
-      .header('content-type', 'application/pdf')
-      .header('content-length', stat.size)
-      .header('cache-control', 'private, max-age=31536000, immutable')
-      .send(fs.createReadStream(row.filePath));
+    if (download) reply.header('content-disposition', pdfAttachment(row.title));
+    return (
+      reply
+        .header('content-type', 'application/pdf')
+        .header('content-length', stat.size)
+        // The file never changes, but a download carries the title, which can.
+        .header('cache-control', download ? 'no-store' : 'private, max-age=31536000, immutable')
+        .send(fs.createReadStream(row.filePath))
+    );
   });
 
   app.get('/api/documents/:id/cover', async (req, reply) => {

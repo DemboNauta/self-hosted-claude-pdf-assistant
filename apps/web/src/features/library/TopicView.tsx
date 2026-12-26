@@ -11,6 +11,7 @@ import { useRef, useState, type DragEvent } from 'react';
 import { Link } from 'react-router';
 import { Dialog, NameDialog } from '../../components/Dialog';
 import { t } from '../../i18n';
+import { downloadPdf } from '../../lib/download';
 import { api, ApiError } from '../../lib/api';
 import { useQueryClient } from '@tanstack/react-query';
 import { libraryKey, useTrashDocument, useUpdateDocument } from './api';
@@ -154,6 +155,7 @@ export function TopicView({
                 doc={doc}
                 actions={[
                   { label: t.library.rename, onSelect: () => setDialog({ kind: 'rename', doc }) },
+                  { label: t.library.doc.download, onSelect: () => downloadPdf(doc.id) },
                   { label: t.library.doc.move, onSelect: () => setDialog({ kind: 'move', doc }) },
                   {
                     label: t.library.doc.delete,

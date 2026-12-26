@@ -156,6 +156,26 @@ describe('library', () => {
 });
 
 describe('backup and trash', () => {
+  it('serves the PDF to the reader, or as a download named after its title', async () => {
+    const s = (await req('POST', '/api/subjects', { name: 'S' })).body as { id: string };
+    const topic = (await req('POST', '/api/topics', { subjectId: s.id, name: 'T' })).body as {
+      id: string;
+    };
+    const docId = addDoc(topic.id, 'Señales: tema 1/2.pdf');
+
+    const inline = await app.inject({ url: `/api/documents/${docId}/file`, headers });
+    expect(inline.headers['content-disposition']).toBeUndefined();
+    const res = await app.inject({ url: `/api/documents/${docId}/file?download=1`, headers });
+    expect(res.body).toBe('%PDF-1.4');
+    expect(res.headers['content-disposition']).toBe(
+      `attachment; filename*=UTF-8''${encodeURIComponent('Señales tema 12.pdf')}`,
+    );
+    expect(res.headers['cache-control']).toBe('no-store');
+    expect((await app.inject({ url: `/api/documents/${docId}/file?download=1` })).statusCode).toBe(
+      401,
+    );
+  });
+
   it('downloads a backup with the database and PDFs, never Claude credentials', async () => {
     const { list } = await import('tar');
     const { authedApp: build, seedDocument, tempDataDir } = await import('./helpers.js');

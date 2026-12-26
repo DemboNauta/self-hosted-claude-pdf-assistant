@@ -132,9 +132,8 @@ export function splitParts(text: string, size = PART_CHARS): string[] {
 /** A file name safe to store and show: no path, no control characters, bounded. */
 export function cleanFileName(raw: string): string {
   const base = raw.split(/[\\/]/).pop() ?? '';
-  // eslint-disable-next-line no-control-regex
   const name = base
-    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .replace(/\p{Cc}/gu, '')
     .trim()
     .slice(0, 200);
   return name || 'archivo';

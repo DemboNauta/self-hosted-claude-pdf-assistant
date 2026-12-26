@@ -107,6 +107,7 @@ export function ReaderPage() {
   return (
     <div className="flex h-full flex-col">
       <ReaderToolbar
+        docId={doc.id}
         title={doc.title}
         backTo={backTo}
         trailing={

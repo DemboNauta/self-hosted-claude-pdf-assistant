@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { login, tinyPdf } from './helpers';
 
@@ -50,6 +51,14 @@ test('organise subjects and topics, upload, move and restore PDFs', async ({ pag
   await menu(page, 'fotosintesis', 'Renombrar');
   await fillDialog(page, docTitle, 'Guardar');
   await expect(page.getByRole('link', { name: docTitle })).toBeVisible();
+
+  // Download the PDF as it was uploaded, named after its title.
+  const [saved] = await Promise.all([
+    page.waitForEvent('download'),
+    menu(page, docTitle, 'Descargar PDF'),
+  ]);
+  expect(saved.suggestedFilename()).toBe(`${docTitle}.pdf`);
+  expect(fs.readFileSync(await saved.path())).toEqual(tinyPdf('Fotosintesis'));
 
   // Second topic, then move the PDF there from the card menu (F-LIB-02).
   await showTree(page);

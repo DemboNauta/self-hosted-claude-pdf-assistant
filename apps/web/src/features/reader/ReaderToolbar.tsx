@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import {
   ArrowLeft,
   Brain,
+  Download,
   Highlighter,
   LayoutGrid,
   ListTree,
@@ -15,6 +16,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Menu } from '../../components/Menu';
 import { t } from '../../i18n';
+import { downloadAnnotatedPdf, downloadPdf } from '../../lib/download';
 import { TimerToggle } from '../timer/TimerToggle';
 import { requestZoom } from './PdfViewer';
 import { useReader, ZOOM_STEPS, type SidePanel } from './store';
@@ -130,16 +132,22 @@ const PANELS: { id: Exclude<SidePanel, null>; label: string; icon: LucideIcon }[
 ];
 
 export function ReaderToolbar({
+  docId,
   title,
   backTo,
   trailing,
 }: {
+  docId: string;
   title: string;
   backTo: string;
   trailing?: ReactNode;
 }) {
   const panel = useReader((s) => s.panel);
   const togglePanel = useReader((s) => s.togglePanel);
+  const downloads = [
+    { label: t.reader.downloadOriginal, onSelect: () => downloadPdf(docId) },
+    { label: t.reader.downloadAnnotated, onSelect: () => downloadAnnotatedPdf(docId) },
+  ];
   return (
     <header className="border-border bg-surface flex items-center gap-1 border-b px-2 py-1.5">
       <Link
@@ -165,7 +173,16 @@ export function ReaderToolbar({
       <Menu
         label={t.reader.panels}
         className="sm:hidden"
-        actions={PANELS.map((p) => ({ label: p.label, onSelect: () => togglePanel(p.id) }))}
+        actions={[
+          ...PANELS.map((p) => ({ label: p.label, onSelect: () => togglePanel(p.id) })),
+          ...downloads,
+        ]}
+      />
+      <Menu
+        label={t.reader.download}
+        className="hidden sm:block"
+        icon={<Download size={18} aria-hidden />}
+        actions={downloads}
       />
       <div className="bg-border mx-1 hidden h-5 w-px sm:block" aria-hidden />
       <PageInput />

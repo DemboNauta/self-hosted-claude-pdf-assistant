@@ -48,29 +48,29 @@ Ids are 10-char base36 strings.
 
 ## Library
 
-| Method | Path                                                       | Body / query → response                                                                       |
-| ------ | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| GET    | `/api/library`                                             | `LibraryTree` (subjects → topics → `DocumentSummary[]`).                                      |
-| POST   | `/api/subjects`                                            | `{ name, color? }`                                                                            |
-| PATCH  | `/api/subjects/:id`                                        | `{ name?, color? }`                                                                           |
-| DELETE | `/api/subjects/:id`                                        | Its topics are deleted and their PDFs go to the trash.                                        |
-| POST   | `/api/subjects/reorder`                                    | `{ ids }`                                                                                     |
-| POST   | `/api/topics`                                              | `{ subjectId, name }`                                                                         |
-| PATCH  | `/api/topics/:id`                                          | `{ name?, subjectId? }`                                                                       |
-| DELETE | `/api/topics/:id`                                          | Its PDFs go to the trash.                                                                     |
-| POST   | `/api/topics/reorder`                                      | `{ ids }` (all ids in the same subject).                                                      |
-| GET    | `/api/documents/:id`                                       | `DocumentDetail`: summary + pageSizes + outline + lastScroll + subject/topic names.           |
-| PATCH  | `/api/documents/:id`                                       | `{ title?, topicId? }`                                                                        |
-| DELETE | `/api/documents/:id`                                       | Moves the document to the trash.                                                              |
-| POST   | `/api/documents/reorder`                                   | `{ ids }` (same topic).                                                                       |
-| PUT    | `/api/documents/:id/position`                              | `{ page, scroll 0–1, viewed?: number[], seconds?, day? }`. Records progress and reading time. |
-| GET    | `/api/documents/:id/file`                                  | The PDF (private cache headers).                                                              |
-| GET    | `/api/documents/:id/cover`                                 | WebP cover.                                                                                   |
-| GET    | `/api/trash`                                               | `TrashedDocument[]`                                                                           |
-| POST   | `/api/trash/:id/restore`                                   | `{ topicId }`                                                                                 |
-| DELETE | `/api/trash/:id` · `/api/trash`                            | Purge one / empty the trash.                                                                  |
-| GET    | `/api/search?q=&scope=doc\|topic\|subject\|all&id=&limit=` | `SearchHit[]`; snippets mark matches with `\u0002…\u0003`.                                    |
-| GET    | `/api/pdfjs/:dir/:file`                                    | PDF.js data files (cmaps, standard_fonts, wasm, iccs) for the browser.                        |
+| Method | Path                                                       | Body / query → response                                                                                      |
+| ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| GET    | `/api/library`                                             | `LibraryTree` (subjects → topics → `DocumentSummary[]`).                                                     |
+| POST   | `/api/subjects`                                            | `{ name, color? }`                                                                                           |
+| PATCH  | `/api/subjects/:id`                                        | `{ name?, color? }`                                                                                          |
+| DELETE | `/api/subjects/:id`                                        | Its topics are deleted and their PDFs go to the trash.                                                       |
+| POST   | `/api/subjects/reorder`                                    | `{ ids }`                                                                                                    |
+| POST   | `/api/topics`                                              | `{ subjectId, name }`                                                                                        |
+| PATCH  | `/api/topics/:id`                                          | `{ name?, subjectId? }`                                                                                      |
+| DELETE | `/api/topics/:id`                                          | Its PDFs go to the trash.                                                                                    |
+| POST   | `/api/topics/reorder`                                      | `{ ids }` (all ids in the same subject).                                                                     |
+| GET    | `/api/documents/:id`                                       | `DocumentDetail`: summary + pageSizes + outline + lastScroll + subject/topic names.                          |
+| PATCH  | `/api/documents/:id`                                       | `{ title?, topicId? }`                                                                                       |
+| DELETE | `/api/documents/:id`                                       | Moves the document to the trash.                                                                             |
+| POST   | `/api/documents/reorder`                                   | `{ ids }` (same topic).                                                                                      |
+| PUT    | `/api/documents/:id/position`                              | `{ page, scroll 0–1, viewed?: number[], seconds?, day? }`. Records progress and reading time.                |
+| GET    | `/api/documents/:id/file`                                  | The PDF (private cache headers). `?download=1` sends it as an attachment named after the title (`no-store`). |
+| GET    | `/api/documents/:id/cover`                                 | WebP cover.                                                                                                  |
+| GET    | `/api/trash`                                               | `TrashedDocument[]`                                                                                          |
+| POST   | `/api/trash/:id/restore`                                   | `{ topicId }`                                                                                                |
+| DELETE | `/api/trash/:id` · `/api/trash`                            | Purge one / empty the trash.                                                                                 |
+| GET    | `/api/search?q=&scope=doc\|topic\|subject\|all&id=&limit=` | `SearchHit[]`; snippets mark matches with `\u0002…\u0003`.                                                   |
+| GET    | `/api/pdfjs/:dir/:file`                                    | PDF.js data files (cmaps, standard_fonts, wasm, iccs) for the browser.                                       |
 
 ## Uploads (chunked, resumable)
 

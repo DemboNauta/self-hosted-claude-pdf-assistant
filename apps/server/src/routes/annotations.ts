@@ -15,6 +15,7 @@ import { HttpError } from '../services/errors.js';
 import { exportAnnotatedPdf } from '../services/export.js';
 import { fromDataUrl, normalizeImage } from '../services/images.js';
 import type { RequestServices } from '../services/scope.js';
+import { pdfAttachment } from './attachment.js';
 import { parse } from './validate.js';
 
 const idParams = z.object({ id: z.string().min(1).max(64) });
@@ -122,10 +123,9 @@ export async function registerAnnotationRoutes(
       svc(req).annotations.list(docId),
       svc(req).settings.palette(),
     );
-    const name = `${row.title.replace(/[^\p{L}\p{N} ._-]+/gu, '').trim() || 'documento'} (anotado).pdf`;
     return reply
       .header('content-type', 'application/pdf')
-      .header('content-disposition', `attachment; filename*=UTF-8''${encodeURIComponent(name)}`)
+      .header('content-disposition', pdfAttachment(row.title, ' (anotado)'))
       .send(Buffer.from(bytes));
   });
 

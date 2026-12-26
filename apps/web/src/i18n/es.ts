@@ -198,6 +198,7 @@ export const es = {
       read: (pct: number) => `${pct}% leído`,
       neverOpened: 'Sin abrir',
       lastOpened: (when: string) => `Abierto ${when}`,
+      download: 'Descargar PDF',
       move: 'Mover a otro tema',
       moveTo: 'Mover a',
       title: 'Título',
@@ -248,6 +249,9 @@ export const es = {
     noOutline: 'Este PDF no tiene índice.',
     closePanel: 'Cerrar panel',
     panels: 'Paneles',
+    download: 'Descargar',
+    downloadOriginal: 'Descargar PDF original',
+    downloadAnnotated: 'Descargar PDF con anotaciones',
     notReady: 'Este PDF todavía se está procesando.',
     loadError: 'No se ha podido abrir el PDF.',
     follow: {
