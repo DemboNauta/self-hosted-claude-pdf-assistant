@@ -1,6 +1,6 @@
 # Handoff: context for the next Claude Code session
 
-Last updated: 2026-12-27 (reading progress, F-VIS-05 / F-LIB-07, **not deployed yet**; production runs `f999227`). See [`README.md`](README.md) for the reading order.
+Last updated: 2026-12-27 (reading progress, F-VIS-05 / F-LIB-07, **revision `6111d97` deployed on 2026-12-27**). See [`README.md`](README.md) for the reading order.
 
 ## Who and how
 
@@ -33,7 +33,7 @@ Session of 2026-12-27 (owner's request): **reading progress**. The reader shows 
 read under the title, updated on every position save (`PUT …/position` now answers
 `{ progressPct }`), and library cards show it from 0 %. "Reiniciar progreso" in the card
 menu sets it back to 0 % (`DELETE …/progress`). No migration. e2e `progress.spec.ts`.
-**Not deployed yet.**
+**Deployed on 2026-12-27 (`6111d97`).**
 
 Later on 2026-12-26 (owner report: page text a bit blurry): page boxes had fractional
 sizes and the browser stretched the canvas to fit. Boxes and canvases are now whole screen
