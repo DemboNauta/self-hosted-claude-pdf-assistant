@@ -1,4 +1,4 @@
-import type { DocumentDetail } from '@pdfclaudeassistant/shared';
+import type { DocumentDetail, ReadingProgress } from '@pdfclaudeassistant/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReadingTimer } from './readingTimer';
@@ -74,6 +74,8 @@ export function ReaderPage() {
 
   const reading = useReadingTimer();
   const lastPos = useRef<ReadingPositionUpdate | null>(null);
+  // Progress after the last save; the document detail only has the one it was opened with.
+  const [progress, setProgress] = useState<{ docId: string; pct: number } | null>(null);
   const savePosition = useCallback(
     (update: ReadingPositionUpdate) => {
       lastPos.current = update;
@@ -85,7 +87,12 @@ export function ReaderPage() {
         body: JSON.stringify(pos),
         // Lets the last save finish when the reader is closed.
         keepalive: true,
-      }).then(() => qc.invalidateQueries({ queryKey: libraryKey }));
+      }).then(async (res) => {
+        void qc.invalidateQueries({ queryKey: libraryKey });
+        if (!res.ok || !documentId) return;
+        const { progressPct } = (await res.json()) as ReadingProgress;
+        setProgress({ docId: documentId, pct: progressPct });
+      });
     },
     [documentId, qc, reading],
   );
@@ -109,6 +116,9 @@ export function ReaderPage() {
       <ReaderToolbar
         docId={doc.id}
         title={doc.title}
+        progressPct={
+          ready ? (progress?.docId === doc.id ? progress.pct : doc.progressPct) : undefined
+        }
         backTo={backTo}
         trailing={
           <>

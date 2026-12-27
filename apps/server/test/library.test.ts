@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { AppConfig } from '../src/config.js';
 import type { Db } from '../src/db/client.js';
 import { purgeExpiredTrash } from '../src/services/library.js';
-import { authedApp, servicesOf } from './helpers.js';
+import { authedApp, seedDocument, servicesOf } from './helpers.js';
 
 let app: FastifyInstance;
 let headers: Record<string, string>;
@@ -95,7 +95,7 @@ describe('library', () => {
 
     expect(
       (await req('PUT', `/api/documents/${docId}/position`, { page: 3, scroll: 0.25 })).status,
-    ).toBe(204);
+    ).toBe(200);
     const detail = (await req('GET', `/api/documents/${docId}`)).body as {
       lastPage: number;
       lastScroll: number;
@@ -135,6 +135,33 @@ describe('library', () => {
     expect((await req('POST', `/api/trash/${docId}/restore`, { topicId: t1.id })).status).toBe(204);
     lib = await tree();
     expect(lib.subjects[0]!.topics[0]!.documents.map((d) => d.id)).toEqual([docId]);
+  });
+
+  it('reports the progress on every save and sets it back to 0 %', async () => {
+    const { docId } = await seedDocument(app, headers, [['uno'], ['dos'], ['tres'], ['cuatro']]);
+    const position = `/api/documents/${docId}/position`;
+    const day = '2026-12-27';
+    expect((await req('PUT', position, { page: 1, scroll: 0 })).body).toEqual({ progressPct: 25 });
+    expect(
+      (await req('PUT', position, { page: 3, scroll: 0.5, viewed: [2, 3], seconds: 40, day })).body,
+    ).toEqual({ progressPct: 75 });
+
+    expect((await req('DELETE', `/api/documents/${docId}/progress`)).status).toBe(204);
+    expect((await req('GET', `/api/documents/${docId}`)).body).toMatchObject({
+      progressPct: 0,
+      lastPage: 1,
+      lastScroll: 0,
+    });
+    // The time spent reading is not progress: it stays in the statistics.
+    expect(
+      dbOf(app)
+        .$client.prepare('SELECT seconds FROM study_sessions WHERE document_id = ?')
+        .get(docId),
+    ).toEqual({ seconds: 40 });
+
+    // Reading again counts from zero.
+    expect((await req('PUT', position, { page: 2, scroll: 0 })).body).toEqual({ progressPct: 25 });
+    expect((await req('DELETE', '/api/documents/nope/progress')).status).toBe(404);
   });
 
   it('purges trash after 30 days, including the file', async () => {

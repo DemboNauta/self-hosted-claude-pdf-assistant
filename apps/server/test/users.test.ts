@@ -93,6 +93,7 @@ describe('accounts', () => {
       // Unknown topics answer 400 unknown_topic, the rest 404: either way, nothing leaks.
       expect([400, 404], url).toContain((await api('GET', url, ana.headers)).status);
     }
+    expect((await api('DELETE', `/api/documents/${docId}/progress`, ana.headers)).status).toBe(404);
     const search = await api<unknown[]>('GET', '/api/search?q=Secreto&scope=all', ana.headers);
     expect(search.body).toEqual([]);
     expect(

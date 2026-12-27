@@ -14,7 +14,7 @@ import { t } from '../../i18n';
 import { downloadPdf } from '../../lib/download';
 import { api, ApiError } from '../../lib/api';
 import { useQueryClient } from '@tanstack/react-query';
-import { libraryKey, useTrashDocument, useUpdateDocument } from './api';
+import { libraryKey, useResetProgress, useTrashDocument, useUpdateDocument } from './api';
 import { dndId } from './dnd';
 import { DocumentCard } from './DocumentCard';
 import { TopicSelect } from './TopicSelect';
@@ -25,6 +25,7 @@ type DialogState =
   | { kind: 'importUrl' }
   | { kind: 'rename'; doc: DocumentSummary }
   | { kind: 'move'; doc: DocumentSummary }
+  | { kind: 'resetProgress'; doc: DocumentSummary }
   | { kind: 'trash'; doc: DocumentSummary };
 
 const hasFiles = (e: DragEvent) => e.dataTransfer.types.includes('Files');
@@ -45,6 +46,7 @@ export function TopicView({
   const fileInput = useRef<HTMLInputElement>(null);
   const addUploads = useUploads((s) => s.add);
   const updateDocument = useUpdateDocument();
+  const resetProgress = useResetProgress();
   const trashDocument = useTrashDocument();
   const close = () => setDialog(null);
 
@@ -157,6 +159,15 @@ export function TopicView({
                   { label: t.library.rename, onSelect: () => setDialog({ kind: 'rename', doc }) },
                   { label: t.library.doc.download, onSelect: () => downloadPdf(doc.id) },
                   { label: t.library.doc.move, onSelect: () => setDialog({ kind: 'move', doc }) },
+                  // Page 1 at 0 % is already the start: nothing to reset.
+                  ...(doc.progressPct > 0 || doc.lastPage > 1
+                    ? [
+                        {
+                          label: t.library.doc.resetProgress,
+                          onSelect: () => setDialog({ kind: 'resetProgress', doc }),
+                        },
+                      ]
+                    : []),
                   {
                     label: t.library.doc.delete,
                     danger: true,
@@ -198,6 +209,17 @@ export function TopicView({
           onMove={(topicId) => updateDocument.mutate({ id: dialog.doc.id, topicId })}
           onClose={close}
         />
+      )}
+      {dialog?.kind === 'resetProgress' && (
+        <Dialog
+          title={t.library.doc.resetProgress}
+          submitLabel={t.library.doc.resetProgress}
+          danger
+          onSubmit={() => resetProgress.mutate(dialog.doc.id)}
+          onClose={close}
+        >
+          <p className="text-sm">{t.library.doc.confirmResetProgress(dialog.doc.title)}</p>
+        </Dialog>
       )}
       {dialog?.kind === 'trash' && (
         <Dialog

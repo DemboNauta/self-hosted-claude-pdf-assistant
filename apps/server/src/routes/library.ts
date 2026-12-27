@@ -9,6 +9,7 @@ import {
   updateDocumentSchema,
   updateSubjectSchema,
   updateTopicSchema,
+  type ReadingProgress,
 } from '@pdfclaudeassistant/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -77,8 +78,13 @@ export async function registerLibraryRoutes(app: FastifyInstance, svc: RequestSe
     lib(req).trashDocument(id(req.params));
     return reply.code(204).send();
   });
-  app.put('/api/documents/:id/position', async (req, reply) => {
-    lib(req).saveReadingPosition(id(req.params), parse(readingPositionSchema, req.body));
+  app.put('/api/documents/:id/position', async (req): Promise<ReadingProgress> => {
+    const docId = id(req.params);
+    lib(req).saveReadingPosition(docId, parse(readingPositionSchema, req.body));
+    return { progressPct: lib(req).summary(docId).progressPct };
+  });
+  app.delete('/api/documents/:id/progress', async (req, reply) => {
+    lib(req).resetProgress(id(req.params));
     return reply.code(204).send();
   });
 

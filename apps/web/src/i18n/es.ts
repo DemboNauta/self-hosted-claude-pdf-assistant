@@ -203,6 +203,9 @@ export const es = {
       moveTo: 'Mover a',
       title: 'Título',
       delete: 'Mover a la papelera',
+      resetProgress: 'Reiniciar progreso',
+      confirmResetProgress: (title: string) =>
+        `«${title}» volverá al 0% y se abrirá por la primera página. Tus anotaciones, chats y tarjetas se conservan. No se puede deshacer.`,
       status: {
         queued: 'En cola…',
         ocr: 'Reconociendo texto…',

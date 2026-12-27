@@ -134,11 +134,14 @@ const PANELS: { id: Exclude<SidePanel, null>; label: string; icon: LucideIcon }[
 export function ReaderToolbar({
   docId,
   title,
+  progressPct,
   backTo,
   trailing,
 }: {
   docId: string;
   title: string;
+  /** Pages read, in % (F-VIS-05); undefined while the PDF is being processed. */
+  progressPct?: number;
   backTo: string;
   trailing?: ReactNode;
 }) {
@@ -158,7 +161,18 @@ export function ReaderToolbar({
       >
         <ArrowLeft size={18} aria-hidden />
       </Link>
-      <h1 className="min-w-0 flex-1 truncate px-1 text-sm font-medium">{title}</h1>
+      <div className="min-w-0 flex-1 px-1">
+        <h1 className="truncate text-sm font-medium">{title}</h1>
+        {progressPct !== undefined && (
+          <p
+            className="text-text-muted truncate text-xs tabular-nums"
+            title={t.library.doc.read(progressPct)}
+            data-testid="reading-progress"
+          >
+            {t.library.doc.read(progressPct)}
+          </p>
+        )}
+      </div>
       <div className="hidden items-center sm:flex">
         {PANELS.map((p) => (
           <IconButton

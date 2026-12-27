@@ -88,7 +88,8 @@ text, text_layer_json, viewed_at`.
     top-left origin.
   - It is used by the server-side quote anchoring and by
     `get_pages`/search.
-  - Progress % = pages with `viewed_at` / page count.
+  - Progress % = pages with `viewed_at` / page count. Resetting it clears `viewed_at`
+    and the reading position; `study_sessions` stay.
 - **threads** `id, document_id | topic_id | subject_id (exactly one, cascade),
 claude_session_id, title (first question), updated_at`.
 - **messages** `thread_id (cascade), role, content, context_json ({mode,

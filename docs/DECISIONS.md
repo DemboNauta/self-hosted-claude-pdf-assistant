@@ -225,8 +225,15 @@ change them if he disagrees.
     text): the student's and Claude's; a note on a passage keeps it and shows a dashed
     line to it.
 
+- **Reading progress (owner, 2026-12-27):** the % read is shown, and a PDF can be set
+  back to 0 %.
+
 ## Provisional product choices (Claude, "don't ask until deploy")
 
+- **Resetting the progress (Claude, 2026-12-27).** Only from the library card, with a
+  confirmation: in the reader the page on screen would count as read again at once. It
+  also goes back to page 1. Reading time, annotations, chats and flashcards stay; pages
+  not read again no longer count as read when Claude writes flashcards.
 - **Whiteboards on the PDF and pictures in notes (Claude, 2026-10-04):**
   - Claude's web pictures come from **Wikimedia Commons** only (free licences, author
     and licence stored and shown as credit with a link to the source). Claude has no

@@ -106,6 +106,11 @@ export type UpdateTopic = z.infer<typeof updateTopicSchema>;
 export type UpdateDocument = z.infer<typeof updateDocumentSchema>;
 export type ReadingPosition = z.infer<typeof readingPositionSchema>;
 
+/** Answer to a saved position: the progress with the pages just read. */
+export interface ReadingProgress {
+  progressPct: number;
+}
+
 /** Resumable chunked upload (F-ING-01). Chunks stay under Cloudflare's 100 MB body limit. */
 export interface UploadSession {
   id: string;

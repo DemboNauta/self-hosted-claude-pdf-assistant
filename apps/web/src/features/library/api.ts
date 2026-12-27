@@ -161,6 +161,24 @@ export const useReorderDocuments = () =>
       ),
   );
 
+/** Sets a document back to 0 % read (F-LIB-07). */
+export const useResetProgress = () =>
+  useLibraryMutation(
+    (id: string) => api(`/documents/${id}/progress`, { method: 'DELETE' }),
+    (tree, id) =>
+      mapSubjects(tree, (subjects) =>
+        subjects.map((s) => ({
+          ...s,
+          topics: s.topics.map((t) => ({
+            ...t,
+            documents: t.documents.map((d) =>
+              d.id === id ? { ...d, progressPct: 0, lastPage: 1 } : d,
+            ),
+          })),
+        })),
+      ),
+  );
+
 export const useTrashDocument = () =>
   useLibraryMutation((id: string) => api(`/documents/${id}`, { method: 'DELETE' }));
 

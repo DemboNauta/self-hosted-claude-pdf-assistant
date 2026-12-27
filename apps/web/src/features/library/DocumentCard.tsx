@@ -97,7 +97,7 @@ export function DocumentCard({ doc, actions }: { doc: DocumentSummary; actions: 
         {ready ? (
           <p className="text-text-muted text-xs">
             {doc.pageCount !== null && t.library.doc.pages(doc.pageCount)}
-            {doc.progressPct > 0 && ` · ${t.library.doc.read(doc.progressPct)}`}
+            {doc.pageCount !== null && ` · ${t.library.doc.read(doc.progressPct)}`}
           </p>
         ) : (
           <p

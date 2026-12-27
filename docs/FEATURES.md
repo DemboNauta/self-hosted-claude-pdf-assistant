@@ -14,6 +14,7 @@ server, not against real Claude yet.
 | F-LIB-04 | ✅     | Position saved while scrolling (`PUT /documents/:id/position`) and restored.                                                                                                                                     |
 | F-LIB-05 | ✅     | 30-day trash, restore into a chosen topic, purge one or empty all (`TrashPage.tsx`).                                                                                                                             |
 | F-LIB-06 | ✅     | Download the uploaded PDF from the card menu and the reader toolbar (there also with annotations, F-ANN-06). `lib/download.ts`, `GET /documents/:id/file?download=1`. e2e `library.spec.ts`, `download.spec.ts`. |
+| F-LIB-07 | ✅     | "Reiniciar progreso" in the card menu: back to 0 % and page 1 (`DELETE /documents/:id/progress`). Not in SPEC (owner, 2026-12-27). e2e `progress.spec.ts`.                                                       |
 
 ## 3.2 Ingestion
 
@@ -27,13 +28,13 @@ server, not against real Claude yet.
 
 ## 3.3 Viewer
 
-| ID       | Status | Where / notes                                                                                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| F-VIS-01 | ✅     | `PdfViewer.tsx` (virtualised ±2 pages, canvases in whole screen pixels so text is sharp), zoom (buttons, ctrl+wheel, pinch), thumbnails, outline. |
-| F-VIS-02 | ✅     | Search panel on FTS5, highlights on the page.                                                                                                     |
-| F-VIS-03 | ✅     | Citation chips jump and flash the quote (`PdfPage.tsx` Highlights).                                                                               |
-| F-VIS-04 | ✅     | Dark PDF canvas toggle in Settings (`lib/theme.ts`, CSS filter).                                                                                  |
-| F-VIS-05 | ✅     | Viewed pages → progress. Active reading time → `study_sessions`.                                                                                  |
+| ID       | Status | Where / notes                                                                                                                                              |
+| -------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-VIS-01 | ✅     | `PdfViewer.tsx` (virtualised ±2 pages, canvases in whole screen pixels so text is sharp), zoom (buttons, ctrl+wheel, pinch), thumbnails, outline.          |
+| F-VIS-02 | ✅     | Search panel on FTS5, highlights on the page.                                                                                                              |
+| F-VIS-03 | ✅     | Citation chips jump and flash the quote (`PdfPage.tsx` Highlights).                                                                                        |
+| F-VIS-04 | ✅     | Dark PDF canvas toggle in Settings (`lib/theme.ts`, CSS filter).                                                                                           |
+| F-VIS-05 | ✅     | Viewed pages → progress, shown live under the title in the reader and on the library card. Active reading time → `study_sessions`. e2e `progress.spec.ts`. |
 
 ## 3.4 Conversation with Claude
 

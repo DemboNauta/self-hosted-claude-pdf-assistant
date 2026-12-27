@@ -341,6 +341,18 @@ export class LibraryService {
     });
   }
 
+  /**
+   * Back to 0 % (F-LIB-07): no page counts as read and the document opens at the start.
+   * Reading time, annotations, chats and flashcards stay.
+   */
+  resetProgress(id: string) {
+    this.getLive(id);
+    this.db.transaction((tx) => {
+      tx.update(pages).set({ viewedAt: null }).where(eq(pages.documentId, id)).run();
+      tx.update(documents).set({ lastPage: 1, lastScroll: 0 }).where(eq(documents.id, id)).run();
+    });
+  }
+
   // ---- trash (owner decision + minimal F-LIB-05) ------------------------
 
   trashDocument(id: string) {
